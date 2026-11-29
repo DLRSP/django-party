@@ -1,3 +1,9 @@
+party 0.3.6 (2026-11-29)
+========================
+
+No significant changes.
+
+
 =========
 Changelog
 =========
