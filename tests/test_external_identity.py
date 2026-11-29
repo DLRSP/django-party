@@ -2,7 +2,12 @@ import pytest
 from django.utils import timezone
 
 from party.models import Party
-from party.services.identity import upsert_external_identity
+from party.services.identity import (
+    ExternalIdentityConflict,
+    get_identity_conflict_count,
+    reset_identity_conflict_count,
+    upsert_external_identity,
+)
 
 
 @pytest.mark.django_db
@@ -25,11 +30,15 @@ def test_contact_and_customer_namespaces_are_distinct():
 
 @pytest.mark.django_db
 def test_same_scheme_value_cannot_bind_two_parties():
+    reset_identity_conflict_count()
     a = Party.objects.create(kind=Party.Kind.PERSON, given_name="A", family_name="A")
     b = Party.objects.create(kind=Party.Kind.PERSON, given_name="B", family_name="B")
     upsert_external_identity(a, namespace="pms", scheme="customer", value="99")
-    with pytest.raises(ValueError):
+    with pytest.raises(ExternalIdentityConflict) as raised:
         upsert_external_identity(b, namespace="pms", scheme="customer", value="99")
+    assert raised.value.existing_party_id == a.id
+    assert raised.value.party_id == b.id
+    assert get_identity_conflict_count() == 1
 
 
 @pytest.mark.django_db

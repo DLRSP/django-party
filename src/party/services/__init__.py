@@ -12,7 +12,12 @@ from party.services.contacts import (
     upsert_contact_point,
     upsert_postal_address,
 )
-from party.services.identity import upsert_external_identity
+from party.services.identity import (
+    ExternalIdentityConflict,
+    get_identity_conflict_count,
+    reset_identity_conflict_count,
+    upsert_external_identity,
+)
 from party.services.facts import (
     close_party_fact,
     refuse_forbidden_fact_key,
@@ -32,6 +37,9 @@ __all__ = [
     "upsert_postal_address",
     "close_contact_point",
     "close_postal_address",
+    "ExternalIdentityConflict",
+    "get_identity_conflict_count",
+    "reset_identity_conflict_count",
     "upsert_external_identity",
     "close_party_fact",
     "refuse_forbidden_fact_key",
