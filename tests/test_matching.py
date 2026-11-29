@@ -31,8 +31,15 @@ class MatchingHelpersTests(TestCase):
 
     def test_normalize_email_and_phone(self):
         self.assertEqual(normalize_email("  Ada@Example.COM "), "ada@example.com")
-        self.assertEqual(normalize_phone_digits("+39 348 123 4567"), "3481234567")
-        self.assertEqual(normalize_phone_digits("00393481234567"), "3481234567")
+        self.assertEqual(normalize_phone_digits("+39 348 123 4567"), "393481234567")
+        self.assertEqual(
+            normalize_phone_digits("+39 348 123 4567", country_calling_code="39"),
+            "3481234567",
+        )
+        self.assertEqual(
+            normalize_phone_digits("00393481234567", country_calling_code="39"),
+            "3481234567",
+        )
 
     def test_upsert_normalizes_email(self):
         party = Party.objects.create(
@@ -54,7 +61,7 @@ class MatchingHelpersTests(TestCase):
         self.assertEqual(again.pk, cp.pk)
 
     def test_phone_digits_for_search(self):
-        self.assertEqual(phone_digits_for_search("+39 348 12 34"), "3481234")
+        self.assertEqual(phone_digits_for_search("+39 348 12 34"), "393481234")
         self.assertIsNone(phone_digits_for_search("12"))
         self.assertEqual(
             normalize_contact_value(ContactPoint.Channel.MOBILE, "+39 348 111"),

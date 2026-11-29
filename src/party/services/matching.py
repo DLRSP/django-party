@@ -50,17 +50,23 @@ def normalize_email(value: str) -> str:
     return (value or "").strip().lower()
 
 
-def normalize_phone_digits(value: str) -> str:
-    """Strip separators; drop a leading IT country code when present."""
+def normalize_phone_digits(value: str, *, country_calling_code: str = "") -> str:
+    """Strip separators; optionally drop a leading country calling code.
+
+    ``country_calling_code`` is digits only (e.g. ``\"39\"``). Empty means keep
+    all digits so callers stay locale-agnostic by default.
+    """
     raw = (value or "").strip()
     if not raw:
         return ""
     digits = _NON_DIGIT.sub("", raw)
-    if digits.startswith("0039") and len(digits) > 4:
-        digits = digits[4:]
-    elif digits.startswith("39") and len(digits) >= 9:
-        # IT country code + national number (mobile often 10 digits total with 39).
-        digits = digits[2:]
+    cc = (country_calling_code or "").strip()
+    if cc and cc.isdigit():
+        triple = f"00{cc}"
+        if digits.startswith(triple) and len(digits) > len(triple):
+            digits = digits[len(triple) :]
+        elif digits.startswith(cc) and len(digits) > len(cc) + 6:
+            digits = digits[len(cc) :]
     return digits
 
 

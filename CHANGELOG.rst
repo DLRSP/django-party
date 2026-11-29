@@ -2,6 +2,12 @@
 Changelog
 =========
 
+0.3.5 (2026-11-29)
+------------------
+
+* ``normalize_phone_digits`` is locale-agnostic by default; optional
+  ``country_calling_code`` strips a caller-chosen prefix.
+
 0.3.4 (2026-11-29)
 ------------------
 
