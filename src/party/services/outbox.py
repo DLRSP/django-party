@@ -65,3 +65,33 @@ def mark_outbox(
         update_fields=["status", "attempts", "last_error", "processed_at"]
     )
     return entry
+
+
+def redact_outbox_for_log(entry: PartyOutbox) -> dict:
+    """Safe dict for logs: ids and field names only, no payload values."""
+    return {
+        "id": entry.pk,
+        "party_id": entry.party_id,
+        "target": entry.target,
+        "field": entry.field,
+        "status": entry.status,
+        "attempts": entry.attempts,
+    }
+
+
+@transaction.atomic
+def purge_processed_outbox(*, older_than_days: int = 90) -> int:
+    """Delete SENT/SKIPPED outbox rows older than the retention window."""
+    from datetime import timedelta
+
+    from django.utils import timezone as dj_timezone
+
+    if older_than_days < 1:
+        raise ValueError("older_than_days must be >= 1")
+    cutoff = dj_timezone.now() - timedelta(days=older_than_days)
+    qs = PartyOutbox.objects.filter(
+        status__in=(PartyOutbox.Status.SENT, PartyOutbox.Status.SKIPPED),
+        processed_at__lt=cutoff,
+    )
+    deleted, _ = qs.delete()
+    return int(deleted)

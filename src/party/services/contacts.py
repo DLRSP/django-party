@@ -8,6 +8,8 @@ from django.db import transaction
 from django.utils import timezone as dj_timezone
 
 from party.models import ContactPoint, Party, PostalAddress
+from party.services.matching import normalize_contact_value
+
 
 
 @transaction.atomic
@@ -21,7 +23,7 @@ def upsert_contact_point(
     trust: int = 50,
     valid_from: Optional[datetime] = None,
 ) -> ContactPoint:
-    value = (value or "").strip()
+    value = normalize_contact_value(channel, value)
     if not value:
         raise ValueError("Contact point value is required.")
     when = valid_from or dj_timezone.now()

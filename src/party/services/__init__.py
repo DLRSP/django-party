@@ -23,7 +23,20 @@ from party.services.facts import (
     refuse_forbidden_fact_key,
     upsert_party_fact,
 )
-from party.services.outbox import enqueue_party_change, mark_outbox, pending_outbox
+from party.services.matching import (
+    normalize_contact_value,
+    normalize_email,
+    normalize_phone_digits,
+    party_name_key,
+    phone_digits_for_search,
+)
+from party.services.outbox import (
+    enqueue_party_change,
+    mark_outbox,
+    pending_outbox,
+    purge_processed_outbox,
+    redact_outbox_for_log,
+)
 
 __all__ = [
     "get_default_party_account",
@@ -47,4 +60,11 @@ __all__ = [
     "enqueue_party_change",
     "mark_outbox",
     "pending_outbox",
+    "purge_processed_outbox",
+    "redact_outbox_for_log",
+    "party_name_key",
+    "normalize_contact_value",
+    "normalize_email",
+    "normalize_phone_digits",
+    "phone_digits_for_search",
 ]

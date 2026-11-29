@@ -1,12 +1,13 @@
-party 0.1.2 (2026-10-28)
-========================
-
-No significant changes.
-
-
 =========
 Changelog
 =========
+
+0.3.4 (2026-11-29)
+------------------
+
+* Add ``party_name_key``, ``normalize_email``, ``normalize_phone_digits``,
+  and ``normalize_contact_value``; ``upsert_contact_point`` normalizes values.
+* Add ``redact_outbox_for_log`` and ``purge_processed_outbox`` for outbox hygiene.
 
 0.3.0 (2026-10-27)
 ------------------
