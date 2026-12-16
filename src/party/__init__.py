@@ -1,6 +1,6 @@
 """django-party — shared party identity for Django sites."""
 
-__version__ = "0.3.7"
+__version__ = "0.3.8"
 __version_info__ = tuple(
     int(i) if i.isdigit() else i for i in __version__.split(".")
 )
