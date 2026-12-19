@@ -95,8 +95,6 @@ include = ["party*"]
   "requirements/py314-django52.txt",
 ]
 
-[tool.distutils.bdist_wheel]
-universal = false
 
 [tool.black]
 line-length = 80
